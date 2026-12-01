@@ -7,6 +7,7 @@ import Dashboard from '@/components/dashboard/Dashboard';
 import RoutePlanner from '@/components/route/RoutePlanner';
 import FamilyChat from '@/components/chat/FamilyChat';
 import GpsView from '@/components/map/GpsView';
+import Lexicon from '@/components/lexicon/Lexicon';
 import MemberBadge from '@/components/ui/MemberBadge';
 import { useLocationTracking } from '@/hooks/useLocationTracking';
 
@@ -74,6 +75,7 @@ export default function AppShell() {
           )}
           {tab === 'chat' && <FamilyChat />}
           {tab === 'gps' && <GpsView tracking={tracking} />}
+          {tab === 'lexicon' && <Lexicon />}
         </main>
       </div>
     </div>

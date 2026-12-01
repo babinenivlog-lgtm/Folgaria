@@ -1,12 +1,13 @@
-import { Home, MessagesSquare, Radar, Route } from 'lucide-react';
+import { BookOpen, Home, MessagesSquare, Radar, Route } from 'lucide-react';
 
-export type AppTab = 'home' | 'route' | 'chat' | 'gps';
+export type AppTab = 'home' | 'route' | 'chat' | 'gps' | 'lexicon';
 
 const TABS: { id: AppTab; label: string; fullLabel: string; icon: typeof Home }[] = [
   { id: 'home', label: 'Főmenü', fullLabel: 'Főmenü', icon: Home },
   { id: 'route', label: 'Tervező', fullLabel: 'Sítervező & Térkép', icon: Route },
   { id: 'chat', label: 'Chat', fullLabel: 'Családi Chat', icon: MessagesSquare },
   { id: 'gps', label: 'GPS', fullLabel: 'GPS & Statisztika', icon: Radar },
+  { id: 'lexicon', label: 'Lexikon', fullLabel: 'Lexikon', icon: BookOpen },
 ];
 
 interface SubNavProps {
@@ -17,7 +18,7 @@ interface SubNavProps {
 export default function SubNav({ active, onChange }: SubNavProps) {
   return (
     <nav aria-label="Almenü" className="border-t border-slate-200 bg-white px-2">
-      <ul className="grid grid-cols-4 gap-1 py-2">
+      <ul className="grid grid-cols-5 gap-1 py-2">
         {TABS.map(({ id, label, fullLabel, icon: Icon }) => {
           const isActive = id === active;
           return (

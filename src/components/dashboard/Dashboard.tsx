@@ -1,4 +1,4 @@
-import { CalendarRange, ChevronRight, MessagesSquare, Radar } from 'lucide-react';
+import { BookOpen, CalendarRange, ChevronRight, MessagesSquare, Radar } from 'lucide-react';
 import type { AppTab } from '@/components/layout/SubNav';
 import SectorCards from '@/components/route/SectorCards';
 import { useApp } from '@/context/AppContext';
@@ -33,6 +33,12 @@ const SHORTCUTS: { tab: AppTab; title: string; description: string; icon: typeof
     title: 'GPS & Statisztika',
     description: 'Élő helyzet a térképen és a teljesítmények',
     icon: Radar,
+  },
+  {
+    tab: 'lexicon',
+    title: 'Lexikon',
+    description: 'Pályák, felvonók és hütték részletesen',
+    icon: BookOpen,
   },
 ];
 
