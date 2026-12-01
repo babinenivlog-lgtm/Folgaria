@@ -10,12 +10,14 @@ import GpsView from '@/components/map/GpsView';
 import Lexicon from '@/components/lexicon/Lexicon';
 import MemberBadge from '@/components/ui/MemberBadge';
 import { useLocationTracking } from '@/hooks/useLocationTracking';
+import { useUnreadChat } from '@/hooks/useUnreadChat';
 
 export default function AppShell() {
   const { member, logout, gloveMode, toggleGloveMode } = useApp();
   const [tab, setTab] = useState<AppTab>('home');
   const [sector, setSector] = useState<SectorId>('folgaria');
   const tracking = useLocationTracking(member.id);
+  const unreadChatCount = useUnreadChat(member.id, tab === 'chat');
 
   const openPlannerFor = (next: SectorId) => {
     setSector(next);
@@ -65,7 +67,7 @@ export default function AppShell() {
               </button>
             </div>
           </div>
-          <SubNav active={tab} onChange={setTab} />
+          <SubNav active={tab} onChange={setTab} unreadChatCount={unreadChatCount} />
         </header>
 
         <main className="flex flex-1 flex-col">
