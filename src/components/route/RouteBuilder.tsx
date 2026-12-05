@@ -25,6 +25,7 @@ import RouteSummaryCard from '@/components/route/RouteSummaryCard';
 interface RouteBuilderProps {
   network: SkiNetwork;
   onSent: () => void;
+  onDraftChange?: (draft: RouteDraft | null) => void;
 }
 
 const SKILL_OPTIONS: SkillLevel[] = ['beginner', 'intermediate', 'advanced'];
