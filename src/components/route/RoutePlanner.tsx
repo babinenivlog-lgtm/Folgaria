@@ -1,5 +1,6 @@
 import { SKI_NETWORKS, SKI_SECTORS, type SectorId } from '@/data/skiArea';
 import RouteBuilder from '@/components/route/RouteBuilder';
+import type { RouteDraft } from '@/components/cimbi/CimbiWidget';
 import SectorCards from '@/components/route/SectorCards';
 import TrailMapViewer from '@/components/route/TrailMapViewer';
 
@@ -7,9 +8,10 @@ interface RoutePlannerProps {
   sector: SectorId;
   onSectorChange: (sector: SectorId) => void;
   onSent: () => void;
+  onDraftChange?: (draft: RouteDraft | null) => void;
 }
 
-export default function RoutePlanner({ sector, onSectorChange, onSent }: RoutePlannerProps) {
+export default function RoutePlanner({ sector, onSectorChange, onSent, onDraftChange }: RoutePlannerProps) {
   const network = SKI_NETWORKS[sector];
   const sectorName = SKI_SECTORS.find((item) => item.id === sector)?.name ?? '';
 
@@ -34,7 +36,7 @@ export default function RoutePlanner({ sector, onSectorChange, onSent }: RoutePl
       </section>
 
       {network ? (
-        <RouteBuilder key={sector} network={network} onSent={onSent} />
+        <RouteBuilder key={sector} network={network} onSent={onSent} onDraftChange={onDraftChange} />
       ) : (
         <p className="rounded-2xl border border-dashed border-slate-300 p-5 text-sm leading-relaxed text-slate-700">
           A {sectorName} pályatérképe még nincs feltöltve. Amint megvan, itt tervezheted az útvonalakat.

@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react';
-import { CableCar, Clock3, Flag, Gauge, Route } from 'lucide-react';
+import { CableCar, Clock3, Flag, Gauge, Route, Sparkles } from 'lucide-react';
 import { findMember } from '@/data/family';
 import type { Difficulty } from '@/data/skiArea';
 import { formatClock, formatKm, formatMinutes } from '@/lib/format';
@@ -25,6 +25,7 @@ export default function ChatMessageItem({ message }: ChatMessageItemProps) {
   const member = findMember(message.member_id);
   const time = formatClock(new Date(message.created_at));
   const accent = member?.color ?? '#94a3b8';
+  const cimbiPlanned = message.body.startsWith('Cimbivel tervezve');
 
   return (
     <article
@@ -37,6 +38,15 @@ export default function ChatMessageItem({ message }: ChatMessageItemProps) {
           {time}
         </time>
       </header>
+      {cimbiPlanned && (
+        <span
+          className="inline-flex w-fit items-center gap-1 rounded-full bg-sky-100 px-2.5 py-1 text-xs font-semibold text-sky-800 ring-1 ring-sky-200"
+          title="Ez a terv a Cimbi terveiből lett megosztva"
+        >
+          <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
+          Cimbivel tervezett
+        </span>
+      )}
       {message.body && <p className="whitespace-pre-line break-words text-sm leading-relaxed text-slate-700">{message.body}</p>}
       {message.route && <RouteCard route={message.route} accent={accent} />}
     </article>

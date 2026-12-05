@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { AlertTriangle, Plus, Send } from 'lucide-react';
 import { useApp } from '@/context/AppContext';
 import type { Difficulty, SkiNetwork } from '@/data/skiArea';
@@ -21,6 +21,7 @@ import { formatClock, formatMinutes } from '@/lib/format';
 import PisteSelect, { type PisteOption } from '@/components/route/PisteSelect';
 import RouteGuide from '@/components/route/RouteGuide';
 import RouteSummaryCard from '@/components/route/RouteSummaryCard';
+import type { RouteDraft } from '@/components/cimbi/CimbiWidget';
 
 interface RouteBuilderProps {
   network: SkiNetwork;
@@ -39,7 +40,7 @@ const segmentClass = (active: boolean) =>
     active ? 'bg-slate-900 text-white shadow-sm' : 'text-slate-700 hover:bg-white hover:text-slate-900'
   }`;
 
-export default function RouteBuilder({ network, onSent }: RouteBuilderProps) {
+export default function RouteBuilder({ network, onSent, onDraftChange }: RouteBuilderProps) {
   const { member } = useApp();
   const [skill, setSkill] = useState<SkillLevel>('intermediate');
   const [wait, setWait] = useState<LiftWait>('medium');
@@ -62,6 +63,11 @@ export default function RouteBuilder({ network, onSent }: RouteBuilderProps) {
     skill === 'beginner' && (isDemandingPiste(selectedOption?.piste.difficulty) || chainHasDemandingPiste);
 
   const summary = calculateRouteSummary(steps, skill, wait);
+
+  useEffect(() => {
+    if (!onDraftChange) return;
+    onDraftChange(steps.length === 0 ? null : { steps, summary, skill, wait });
+  }, [onDraftChange, steps, summary, skill, wait]);
 
   const handleStartChange = (pisteId: string) => {
     const piste = network.pistes.find((item) => item.id === pisteId);

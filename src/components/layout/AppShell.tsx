@@ -9,6 +9,7 @@ import FamilyChat from '@/components/chat/FamilyChat';
 import GpsView from '@/components/map/GpsView';
 import Lexicon from '@/components/lexicon/Lexicon';
 import MemberBadge from '@/components/ui/MemberBadge';
+import CimbiWidget, { type RouteDraft } from '@/components/cimbi/CimbiWidget';
 import { useLocationTracking } from '@/hooks/useLocationTracking';
 import { useUnreadChat } from '@/hooks/useUnreadChat';
 
@@ -16,6 +17,7 @@ export default function AppShell() {
   const { member, logout, gloveMode, toggleGloveMode } = useApp();
   const [tab, setTab] = useState<AppTab>('home');
   const [sector, setSector] = useState<SectorId>('folgaria');
+  const [cimbiDraft, setCimbiDraft] = useState<RouteDraft | null>(null);
   const tracking = useLocationTracking(member.id);
   const unreadChatCount = useUnreadChat(member.id, tab === 'chat');
 
@@ -73,13 +75,14 @@ export default function AppShell() {
         <main className="flex flex-1 flex-col">
           {tab === 'home' && <Dashboard onNavigate={setTab} onSelectSector={openPlannerFor} />}
           {tab === 'route' && (
-            <RoutePlanner sector={sector} onSectorChange={setSector} onSent={() => setTab('chat')} />
+            <RoutePlanner sector={sector} onSectorChange={setSector} onSent={() => setTab('chat')} onDraftChange={setCimbiDraft} />
           )}
           {tab === 'chat' && <FamilyChat />}
           {tab === 'gps' && <GpsView tracking={tracking} />}
           {tab === 'lexicon' && <Lexicon />}
         </main>
       </div>
+      <CimbiWidget draft={cimbiDraft} />
     </div>
   );
 }
