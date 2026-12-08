@@ -1,6 +1,6 @@
 import { SKI_NETWORKS, SKI_SECTORS, type SectorId } from '@/data/skiArea';
 import RouteBuilder from '@/components/route/RouteBuilder';
-import type { RouteDraft } from '@/components/cimbi/CimbiWidget';
+import type { RouteDraft } from '@/lib/routeDraft';
 import SectorCards from '@/components/route/SectorCards';
 import TrailMapViewer from '@/components/route/TrailMapViewer';
 

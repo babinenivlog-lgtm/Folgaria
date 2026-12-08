@@ -21,7 +21,7 @@ import { formatClock, formatMinutes } from '@/lib/format';
 import PisteSelect, { type PisteOption } from '@/components/route/PisteSelect';
 import RouteGuide from '@/components/route/RouteGuide';
 import RouteSummaryCard from '@/components/route/RouteSummaryCard';
-import type { RouteDraft } from '@/components/cimbi/CimbiWidget';
+import type { RouteDraft } from '@/lib/routeDraft';
 
 interface RouteBuilderProps {
   network: SkiNetwork;
