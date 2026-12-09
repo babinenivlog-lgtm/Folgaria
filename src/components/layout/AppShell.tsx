@@ -9,8 +9,7 @@ import FamilyChat from '@/components/chat/FamilyChat';
 import GpsView from '@/components/map/GpsView';
 import Lexicon from '@/components/lexicon/Lexicon';
 import MemberBadge from '@/components/ui/MemberBadge';
-import CimbiWidget from '@/components/cimbi/CimbiWidget';
-import type { RouteDraft } from '@/lib/routeDraft';
+import CimbiWidget, { type RouteDraft } from '@/components/cimbi/CimbiWidget';
 import { useLocationTracking } from '@/hooks/useLocationTracking';
 import { useUnreadChat } from '@/hooks/useUnreadChat';
 
